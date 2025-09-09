@@ -1,0 +1,25 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<h2>Book Details: {{ book.title }}</h2>
+<p><strong>Author:</strong> {{ book.author }}</p>
+<p><strong>Available Copies:</strong> {{ book.copies }}</p>
+{% if current_user.role=="member" %}
+{% if book not in current_user.issued_books and book.copies>0 %}
+<a href="{{ url_for('issue', book_title=book.title) }}" class="btn btn-success">Issue Book</a>
+{% elif book in current_user.issued_books %}
+<a href="{{ url_for('return_book', book_title=book.title) }}" class="btn btn-danger">Return Book</a>
+{% else %}
+<span class="text-muted">No copies available</span>
+{% endif %}
+{% endif %}
+
+<h3 class="mt-4">Issued To:</h3>
+<ul>
+    {% for member in book.issued_to %}
+    <li>{{ member.username }}</li>
+    {% else %}
+    <li>No one has issued this book</li>
+    {% endfor %}
+</ul>
+{% endblock %}

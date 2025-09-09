@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- ===== Hero Section ===== -->
+<section class="hero">
+    <div class="hero-overlay">
+        <div class="hero-content text-center">
+            <h1 class="display-4 fw-bold text-white">Welcome to the Library Management System</h1>
+            <p class="lead text-light mt-3">
+                Borrow, manage, and track books with ease.
+            </p>
+            <div class="mt-4">
+                {% if not current_user %}
+                <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg me-3">Login</a>
+                <a href="{{ url_for('register') }}" class="btn btn-success btn-lg">Register</a>
+                {% else %}
+                {% if current_user.role == "librarian" %}
+                <a href="{{ url_for('librarian_dashboard') }}" class="btn btn-primary btn-lg">Go to Dashboard</a>
+                {% else %}
+                <a href="{{ url_for('member_dashboard') }}" class="btn btn-primary btn-lg">Go to Dashboard</a>
+                {% endif %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== Available Books ===== -->
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">📚 Available Books</h2>
+    <table class="table table-hover text-center align-middle">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Book Title</th>
+                <th>Author</th>
+                <th>Copies</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if books %}
+            {% for book in books %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td><a href="{{ url_for('book_detail', book_title=book.title) }}">{{ book.title }}</a></td>
+                <td>{{ book.author }}</td>
+                <td>{{ book.copies }}</td>
+            </tr>
+            {% endfor %}
+            {% else %}
+            <tr>
+                <td colspan="4">No books available</td>
+            </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,20 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<h2>Create Course</h2>
+<form method="POST" class="w-50">
+    <div class="mb-3">
+        <label class="form-label">Course Title</label>
+        <input type="text" name="title" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Teacher</label>
+        <select name="teacher" class="form-select">
+            {% for user in users %}
+            <option value="{{ user.username }}">{{ user.username }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit" class="btn btn-success">Create Course</button>
+</form>
+{% endblock %}
